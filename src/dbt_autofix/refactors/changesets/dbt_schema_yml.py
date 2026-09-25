@@ -12,9 +12,9 @@ from dbt_autofix.refactors.constants import COMMON_CONFIG_MISSPELLINGS, COMMON_P
 from dbt_autofix.refactors.iceberg_table_format import ICEBERG_ONLY_KEYS, classify_iceberg_table_format
 from dbt_autofix.refactors.results import DbtDeprecationRefactor, YMLContent, YMLRefactorConfig, YMLRuleRefactorResult
 from dbt_autofix.refactors.yml import (
-    DbtYAML,
     copy_key_comment,
     dict_to_yaml_str,
+    get_dbt_yaml,
     get_dict,
     get_list,
     load_yaml,
@@ -899,7 +899,7 @@ def changeset_replace_non_alpha_underscores_in_name_values(
                     deprecation_refactors.extend(node_deprecation_refactors)
 
     refactored = len(deprecation_refactors) > 0
-    refactored_yaml = DbtYAML().dump_to_string(yml_dict) if refactored else yml_str
+    refactored_yaml = get_dbt_yaml().dump_to_string(yml_dict) if refactored else yml_str
 
     return YMLRuleRefactorResult(
         rule_name="remove_spaces_in_resource_names",
@@ -1113,7 +1113,7 @@ def changeset_remove_duplicate_keys(content: YMLContent, config: YMLRefactorConf
 
     if refactored:
         # we use dump from ruamel to keep indentation style but this loses quite a bit of formatting though
-        refactored_yaml = DbtYAML().dump_to_string(yaml.safe_load(yml_str))
+        refactored_yaml = get_dbt_yaml().dump_to_string(yaml.safe_load(yml_str))
     else:
         refactored_yaml = yml_str
 

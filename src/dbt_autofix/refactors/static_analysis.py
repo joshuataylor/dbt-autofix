@@ -21,7 +21,7 @@ from typing import Any, List, Optional, Tuple
 from ruamel.yaml.scalarstring import SingleQuotedScalarString
 
 from dbt_autofix.refactors.results import DbtDeprecationRefactor, YMLContent, YMLRuleRefactorResult
-from dbt_autofix.refactors.yml import DbtYAML, load_yaml
+from dbt_autofix.refactors.yml import get_dbt_yaml, load_yaml
 
 STATIC_ANALYSIS_KEY = "static_analysis"
 STATIC_ANALYSIS_DEPRECATION = "StaticAnalysisDeprecation"
@@ -121,7 +121,7 @@ def changeset_normalize_static_analysis_yml(content: YMLContent, config: object)
     return YMLRuleRefactorResult(
         rule_name="normalize_static_analysis",
         refactored=refactored,
-        refactored_yaml=DbtYAML().dump_to_string(yml_dict) if refactored else yml_str,
+        refactored_yaml=get_dbt_yaml().dump_to_string(yml_dict) if refactored else yml_str,
         original_yaml=yml_str,
         deprecation_refactors=deprecation_refactors,
     )
